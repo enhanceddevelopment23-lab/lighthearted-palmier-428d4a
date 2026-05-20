@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Business Plan | Enhanced Development, LLC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple:   #5C3D8F;
+      --lavender: #8B5CF6;
+      --rose:     #C2185B;
+      --light:    #F5F0FF;
+      --white:    #FFFFFF;
+      --text:     #2D2D2D;
+      --muted:    #666;
+      --border:   #E2D9F3;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: #FAFAFA;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--purple);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: .88rem; font-weight: 500;
+      color: var(--muted); transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--purple); }
+    .nav-btn {
+      background: var(--light); color: var(--purple);
+      border: 1px solid var(--purple); padding: .55rem 1.3rem; border-radius: 6px;
+      font-size: .88rem; font-weight: 500; cursor: pointer;
+      text-decoration: none; transition: background .2s;
+    }
+    .nav-btn:hover { background: var(--purple); color: var(--white); }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--purple);
+      margin-bottom: 1rem;
+    }
+    header p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 1000px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 3rem;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: sticky;
+      top: 100px;
+      align-self: start;
+    }
+    .sidebar ul {
+      list-style: none;
+      border-left: 2px solid var(--border);
+    }
+    .sidebar li {
+      margin-bottom: 0.5rem;
+    }
+    .sidebar a {
+      text-decoration: none;
+      color: var(--muted);
+      display: block;
+      padding: 0.5rem 1rem;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      border-left: 2px solid transparent;
+      margin-left: -2px;
+    }
+    .sidebar a:hover, .sidebar a.active {
+      color: var(--purple);
+      border-left-color: var(--purple);
+      background: var(--light);
+      font-weight: 500;
+    }
+
+    /* ── CONTENT ── */
+    .content {
+      background: var(--white);
+      padding: 3rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+    }
+    .content section {
+      margin-bottom: 4rem;
+    }
+    .content section:last-child {
+      margin-bottom: 0;
+    }
+    .content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--purple);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .content h3 {
+      font-size: 1.2rem;
+      color: var(--text);
+      margin: 2rem 0 1rem;
+    }
+    .content p {
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+    .content ul.bullet-list {
+      list-style-type: disc;
+      margin-left: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+    .content ul.bullet-list li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* ── HIGHLIGHT ── */
+    .highlight {
+      background: var(--light);
+      border-left: 4px solid var(--purple);
+      padding: 1.5rem;
+      margin: 2rem 0;
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+    }
+
+    /* ── DATA TABLE ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+    }
+    table th, table td {
+      padding: 1rem;
+      border: 1px solid var(--border);
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    table th {
+      background: var(--light);
+      color: var(--purple);
+      font-weight: 600;
+    }
+    table tbody tr:nth-child(even) {
+      background: #FAFAFA;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1A0E2E; color: rgba(255,255,255,.6);
+      text-align: center; padding: 2rem;
+      font-size: .85rem;
+      margin-top: 4rem;
+    }
+    footer strong { color: var(--white); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 850px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+      .content {
+        padding: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="index.html">Enhanced Development, LLC</a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#services">Services</a></li>
+    <li><a href="business-plan.html">Business Plan</a></li>
+  </ul>
+  <a class="nav-btn" href="index.html">Back to Home</a>
+</nav>
+
+<header>
+  <h1>Business Plan</h1>
+  <p>Comprehensive strategy for on-site case management & economic empowerment for domestic violence survivors in Milwaukee County.</p>
+</header>
+
+<div class="container">
+  <aside class="sidebar">
+    <ul>
+      <li><a href="#executive-summary">Executive Summary</a></li>
+      <li><a href="#company-overview">Company Overview</a></li>
+      <li><a href="#market-analysis">Market & Need Analysis</a></li>
+      <li><a href="#services-programs">Services & Programs</a></li>
+      <li><a href="#operational-plan">Operational Plan</a></li>
+      <li><a href="#financial-plan">Financial Plan</a></li>
+      <li><a href="#management-team">Management Team</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+    <section id="executive-summary">
+      <h2>1. Executive Summary</h2>
+      <p>Enhanced Development, LLC, based in Sussex, WI, aims to close the critical gap between domestic violence crisis services and long-term economic independence. Our model embeds trauma-informed support directly within low-income housing communities, providing on-site case management paired with immediate employment pathways for survivors.</p>
+      <p>Our program is designed to reach up to 300 survivors over three years across Milwaukee County and surrounding areas. We are seeking $200,000 in VAWA funding over a 36-month period to scale operations, cover personnel and employment program costs, and significantly reduce reliance on emergency services and police intervention.</p>
+      <div class="highlight">
+        "When survivors have resources to safely leave a relationship and secure safe, affordable housing with means to support themselves, they are significantly more likely to escape further abuse."
+      </div>
+    </section>
+
+    <section id="company-overview">
+      <h2>2. Company Overview</h2>
+      <h3>Mission Statement</h3>
+      <p>To empower domestic violence survivors by addressing the root causes of economic dependency through immediate employment opportunities and on-site, trauma-informed case management.</p>
+      <h3>Legal Structure & Location</h3>
+      <p>Enhanced Development, LLC is an established entity headquartered at W246 N6505 Pewaukee Road #205, Sussex, WI 53089.</p>
+      <h3>Core Philosophy</h3>
+      <p>We believe in addressing root causes rather than just symptoms. By eliminating transportation barriers, childcare challenges, and disclosure fears, we make it possible for survivors to access the help they need without leaving their housing communities.</p>
+    </section>
+
+    <section id="market-analysis">
+      <h2>3. Market & Need Analysis</h2>
+      <p>The need for embedded support services is demonstrated by the high rates of housing instability and economic abuse among domestic violence survivors.</p>
+      <ul class="bullet-list">
+        <li><strong>Economic Abuse:</strong> 95–99% of domestic violence survivors experience economic abuse.</li>
+        <li><strong>Homelessness:</strong> 38% of domestic violence victims become homeless at some point.</li>
+        <li><strong>Income Loss:</strong> The average lifetime income loss per DV survivor exceeds $103,000.</li>
+      </ul>
+      <p>Evidence from comparable programs shows that embedded case management and housing-first approaches result in a 21–25% increase in housing stability and a 52% reduction in homelessness-related arrests.</p>
+    </section>
+
+    <section id="services-programs">
+      <h2>4. Services & Programs</h2>
+      <p>Our dual-strategy model features comprehensive support designed to rebuild lives safely and sustainably.</p>
+      <ul class="bullet-list">
+        <li><strong>On-Site Case Management:</strong> Dedicated personnel at housing complexes provide crisis intervention and safety planning.</li>
+        <li><strong>Self-Sufficiency Employment Program:</strong> Participants receive a starter kit ($500–$750 value), guaranteed weekly income, and comprehensive business training. <a href="https://www.thosehoesclothes.com" target="_blank" rel="noopener noreferrer" style="color: var(--purple); font-weight: 500;">Visit our store at thosehoesclothes.com</a>.</li>
+        <li><strong>Legal & Advocacy Navigation:</strong> Coordination for protective orders and legal advocacy.</li>
+        <li><strong>Mental Health Support:</strong> Access to trauma-informed counseling, CBT/DBT, and peer groups.</li>
+        <li><strong>Emergency Hotel Placement:</strong> Securing safe temporary housing at ~$50/night, drastically reducing traditional shelter costs.</li>
+        <li><strong>Financial Literacy:</strong> Education covering budgeting, credit building, and long-term stabilization.</li>
+      </ul>
+    </section>
+
+    <section id="operational-plan">
+      <h2>5. Operational & Growth Plan</h2>
+      <p>We have outlined a strategic 3-year scaling plan to gradually increase our footprint across low-income housing sites.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Year 1</th>
+            <th>Year 2</th>
+            <th>Year 3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>DV Survivors Served</td>
+            <td>75</td>
+            <td>100</td>
+            <td>125</td>
+          </tr>
+          <tr>
+            <td>Employment Program Participants</td>
+            <td>30</td>
+            <td>50</td>
+            <td>75</td>
+          </tr>
+          <tr>
+            <td>Housing Sites Served</td>
+            <td>2</td>
+            <td>3</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>Hotel Crisis Nights Provided</td>
+            <td>200</td>
+            <td>300</td>
+            <td>400</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="financial-plan">
+      <h2>6. Financial Plan</h2>
+      <p>Enhanced Development, LLC is requesting $200,000 over 36 months to sustain and scale the program. The remaining program costs ($47,000) will be covered by organizational revenue, matching contributions, and in-kind donations.</p>
+      <h3>Budget Breakdown (36 Months)</h3>
+      <ul class="bullet-list">
+        <li><strong>Personnel ($141,000):</strong> Case Manager salary and benefits ($45K in Year 1, increasing annually).</li>
+        <li><strong>Employment Program ($55,000):</strong> Starter kits, inventory, and training costs.</li>
+        <li><strong>Emergency Housing ($36,000):</strong> Crisis hotel nights averaging $50/night.</li>
+        <li><strong>Operating Expenses ($15,000):</strong> Supplies, materials, and travel costs.</li>
+      </ul>
+      <h3>Community Cost Savings</h3>
+      <p>Our program projects a savings of $75,000 to $120,000 annually in police resources due to a 25–40% reduction in DV calls. Additionally, utilizing our emergency hotel placements ($50/night) versus traditional shelters ($125–$175/night) results in significant efficiency.</p>
+    </section>
+
+    <section id="management-team">
+      <h2>7. Management Team</h2>
+      <h3>Erica Koshick, MSW Candidate – Founder & Program Director</h3>
+      <p>Erica brings over two decades of clinical, crisis, and entrepreneurial expertise. Her background includes roles as a lead mental health professional, behavior specialist, and 24/7 on-call crisis responder.</p>
+      <ul class="bullet-list">
+        <li><strong>Clinical Impact:</strong> Achieved a 75% reduction in client restraints through evidence-based trauma interventions.</li>
+        <li><strong>Business Acumen:</strong> Manages all operations including financial management, data analysis, staff training, and QA.</li>
+        <li><strong>Certifications:</strong> Data Science, Medical Coding, Crisis Intervention, HIPAA Compliance, OSHA 30-hour, CBT/DBT Trained, and more.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <p>&copy; 2026 <strong>Enhanced Development, LLC</strong> · Sussex, WI · All rights reserved</p>
+  <p style="margin-top:.4rem;">Business Plan extracted from VAWA Grant Proposal</p>
+  <p style="margin-top:.4rem;"><a href="https://www.thosehoesclothes.com" style="color: var(--white); text-decoration: underline;">www.thosehoesclothes.com</a></p>
+</footer>
+
+<script>
+  // Simple scroll spy for sidebar highlighting
+  document.addEventListener("DOMContentLoaded", () => {
+    const links = document.querySelectorAll('.sidebar a');
+    const sections = document.querySelectorAll('.content section');
+    
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (pageYOffset >= sectionTop - 150) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      links.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href').includes(current)) {
+          link.classList.add('active');
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>

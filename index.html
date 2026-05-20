@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Enhanced Development, LLC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple:   #5C3D8F;
+      --lavender: #8B5CF6;
+      --rose:     #C2185B;
+      --light:    #F5F0FF;
+      --white:    #FFFFFF;
+      --text:     #2D2D2D;
+      --muted:    #666;
+      --border:   #E2D9F3;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--purple);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: .88rem; font-weight: 500;
+      color: var(--muted); transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--purple); }
+    .nav-btn {
+      background: var(--purple); color: var(--white);
+      border: none; padding: .55rem 1.3rem; border-radius: 6px;
+      font-size: .88rem; font-weight: 500; cursor: pointer;
+      text-decoration: none; transition: background .2s;
+    }
+    .nav-btn:hover { background: var(--lavender); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--purple) 0%, #7C3AED 50%, var(--rose) 100%);
+      color: var(--white);
+      padding: 6rem 2rem 5rem;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 50px;
+      padding: .3rem 1.1rem;
+      font-size: .8rem; font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.2; max-width: 800px;
+      margin: 0 auto 1.2rem;
+    }
+    .hero p {
+      max-width: 620px; margin: 0 auto 2.5rem;
+      font-size: 1.05rem; opacity: .9;
+    }
+    .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-white {
+      background: var(--white); color: var(--purple);
+      padding: .75rem 2rem; border-radius: 8px;
+      font-weight: 600; text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 2px solid rgba(255,255,255,.6);
+      padding: .73rem 2rem; border-radius: 8px;
+      font-weight: 600; text-decoration: none;
+      transition: background .2s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.12); }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--light);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+    }
+    .stats-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.5rem; text-align: center;
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; color: var(--purple);
+      display: block;
+    }
+    .stat-label { font-size: .82rem; color: var(--muted); margin-top: .2rem; }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block;
+      background: var(--light);
+      color: var(--purple);
+      border-radius: 50px;
+      padding: .25rem .9rem;
+      font-size: .78rem; font-weight: 600;
+      letter-spacing: .05em; text-transform: uppercase;
+      margin-bottom: .8rem;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      color: var(--text); margin-bottom: .8rem;
+    }
+    .section-intro { font-size: 1.05rem; color: var(--muted); max-width: 620px; margin-bottom: 3rem; }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .about-img-wrap {
+      background: linear-gradient(135deg, var(--purple), var(--lavender));
+      border-radius: 16px;
+      padding: 3rem 2rem;
+      color: var(--white); text-align: center;
+    }
+    .about-img-wrap .big-icon { font-size: 5rem; display: block; margin-bottom: 1rem; }
+    .about-img-wrap h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; margin-bottom: .5rem;
+    }
+    .about-img-wrap p { font-size: .92rem; opacity: .9; }
+    .highlight-box {
+      background: var(--light); border-left: 4px solid var(--purple);
+      border-radius: 0 10px 10px 0;
+      padding: 1.2rem 1.5rem; margin: 1.5rem 0;
+      font-style: italic; color: var(--purple); font-size: 1rem;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--light); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--white); border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 2rem;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .service-card:hover { box-shadow: 0 8px 30px rgba(92,61,143,.12); transform: translateY(-3px); }
+    .service-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--purple), var(--lavender));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1.2rem;
+    }
+    .service-card h3 { font-size: 1.1rem; margin-bottom: .5rem; }
+    .service-card p { font-size: .9rem; color: var(--muted); }
+
+    /* ── IMPACT ── */
+    .impact-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem; margin-top: 1rem;
+    }
+    .impact-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 14px; padding: 2rem 1.5rem; text-align: center;
+    }
+    .impact-card .big-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem; color: var(--purple); display: block;
+    }
+    .impact-card .unit { font-size: 1rem; color: var(--lavender); font-weight: 600; }
+    .impact-card p { font-size: .88rem; color: var(--muted); margin-top: .4rem; }
+
+    /* ── YEAR TABLE ── */
+    #program { background: var(--light); }
+    .year-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+    .year-table th {
+      background: var(--purple); color: var(--white);
+      padding: 1rem 1.4rem; text-align: left;
+      font-size: .88rem; font-weight: 600;
+    }
+    .year-table th:first-child { border-radius: 10px 0 0 0; }
+    .year-table th:last-child { border-radius: 0 10px 0 0; }
+    .year-table td {
+      padding: .9rem 1.4rem; border-bottom: 1px solid var(--border);
+      font-size: .92rem;
+    }
+    .year-table tr:last-child td { border-bottom: none; }
+    .year-table tr:nth-child(even) td { background: var(--white); }
+
+    /* ── LEADERSHIP ── */
+    .leader-card {
+      display: flex; gap: 3rem; align-items: flex-start;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2.5rem;
+    }
+    .leader-avatar {
+      min-width: 120px; height: 120px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), var(--rose));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; color: var(--white);
+    }
+    .leader-info h3 { font-size: 1.4rem; margin-bottom: .2rem; }
+    .leader-info .title { color: var(--lavender); font-size: .9rem; font-weight: 500; margin-bottom: 1rem; }
+    .leader-info p { font-size: .92rem; color: var(--muted); margin-bottom: 1rem; }
+    .creds-grid {
+      display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem;
+    }
+    .cred-badge {
+      background: var(--light); color: var(--purple);
+      border-radius: 50px; padding: .3rem .9rem;
+      font-size: .78rem; font-weight: 500;
+    }
+
+    /* ── GRANT / FUNDING ── */
+    #funding { background: var(--light); }
+    .budget-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem; margin-top: 2rem;
+    }
+    .budget-card {
+      background: var(--white); border-radius: 12px;
+      border: 1px solid var(--border); padding: 1.5rem;
+    }
+    .budget-card .label { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+    .budget-card .amount { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--purple); }
+    .budget-card .desc { font-size: .82rem; color: var(--muted); margin-top: .3rem; }
+    .total-banner {
+      background: linear-gradient(135deg, var(--purple), var(--lavender));
+      color: var(--white); border-radius: 14px; padding: 2rem;
+      text-align: center; margin-top: 1.5rem;
+    }
+    .total-banner .total-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; display: block;
+    }
+    .total-banner p { opacity: .9; font-size: .95rem; margin-top: .3rem; }
+
+    /* ── CONTACT ── */
+    #contact { background: linear-gradient(135deg, var(--purple) 0%, #7C3AED 100%); color: var(--white); }
+    #contact h2, #contact .section-tag { color: var(--white); }
+    #contact .section-intro { color: rgba(255,255,255,.8); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 1rem; }
+    .contact-item { display: flex; align-items: center; gap: 1rem; }
+    .contact-item .icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(255,255,255,.15);
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .contact-item .text { font-size: .9rem; }
+    .contact-item .text strong { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+    .contact-form {
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+      border-radius: 16px; padding: 2rem;
+    }
+    .contact-form h3 { margin-bottom: 1.2rem; font-size: 1.1rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: .82rem; margin-bottom: .35rem; opacity: .85; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25);
+      border-radius: 8px; padding: .7rem 1rem;
+      color: var(--white); font-size: .9rem;
+      outline: none; transition: border-color .2s;
+      font-family: inherit;
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,.5); }
+    .form-group input:focus, .form-group textarea:focus { border-color: rgba(255,255,255,.6); }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .btn-submit {
+      width: 100%; background: var(--white); color: var(--purple);
+      border: none; padding: .8rem; border-radius: 8px;
+      font-weight: 600; font-size: .95rem; cursor: pointer;
+      transition: opacity .2s;
+    }
+    .btn-submit:hover { opacity: .9; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1A0E2E; color: rgba(255,255,255,.6);
+      text-align: center; padding: 2rem;
+      font-size: .85rem;
+    }
+    footer strong { color: var(--white); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .about-grid, .contact-grid, .leader-card { grid-template-columns: 1fr; flex-direction: column; }
+      .leader-card { flex-direction: column; }
+      .leader-avatar { margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">Enhanced Development, LLC</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#funding">Funding</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="business-plan.html" style="color: var(--purple); font-weight: 600;">Business Plan</a></li>
+  </ul>
+  <a class="nav-btn" href="#contact">Get in Touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-badge">VAWA Grant Proposal · February 2026</span>
+  <h1>On-Site Case Management &amp; Economic Empowerment for Survivors</h1>
+  <p>Embedding trauma-informed support directly within low-income housing communities while providing immediate employment pathways for domestic violence survivors.</p>
+  <div class="hero-ctas">
+    <a href="#services" class="btn-white">Explore the Program</a>
+    <a href="https://www.thosehoesclothes.com" class="btn-outline" target="_blank" rel="noopener noreferrer">Visit Our Store</a>
+    <a href="#funding" class="btn-outline">View Funding Request</a>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <span class="stat-num">300</span>
+      <div class="stat-label">Survivors served over 3 years</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">38%</span>
+      <div class="stat-label">DV victims become homeless</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">52%</span>
+      <div class="stat-label">Reduction in police arrests (research)</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">95–99%</span>
+      <div class="stat-label">DV survivors experience economic abuse</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">$200K</span>
+      <div class="stat-label">Funding requested over 36 months</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <span class="big-icon">🏠</span>
+        <h3>Where we work</h3>
+        <p>Milwaukee County &amp; surrounding areas — embedded directly inside low-income housing communities so survivors never have to leave to get help.</p>
+      </div>
+      <div>
+        <span class="section-tag">About Us</span>
+        <h2>Addressing the Root Causes, Not Just the Symptoms</h2>
+        <p style="color:var(--muted); margin-bottom:1rem;">Enhanced Development, LLC is a Sussex, WI–based organization founded by Erica Koshick, MSW Candidate, to close the critical gap between domestic violence crisis services and long-term economic independence.</p>
+        <div class="highlight-box">
+          "When survivors have resources to safely leave a relationship and secure safe, affordable housing with means to support themselves, they are significantly more likely to escape further abuse."
+        </div>
+        <p style="color:var(--muted);">Our dual-strategy model pairs an on-site case manager with an immediate employment program — eliminating transportation barriers, childcare challenges, and disclosure fears that prevent survivors from accessing help.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <span class="section-tag">Our Program</span>
+    <h2>Two-Pronged Approach to Safety &amp; Stability</h2>
+    <p class="section-intro">Every component is designed to remove real-world barriers survivors face when trying to rebuild their lives.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🏘️</div>
+        <h3>On-Site Case Management</h3>
+        <p>A dedicated, trauma-informed case manager maintains regular presence at participating housing complexes — providing immediate crisis intervention, safety planning, and resource navigation without survivors needing to travel anywhere.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💼</div>
+        <h3>Self-Sufficiency Employment Program</h3>
+        <p>Participants receive a starter kit ($500–$750 value), guaranteed weekly income regardless of sales, and comprehensive business training — creating immediate financial stability and building transferable skills. <a href="https://www.thosehoesclothes.com" target="_blank" rel="noopener noreferrer" style="color: var(--purple); font-weight: 600; text-decoration: none;">Visit thosehoesclothes.com &rarr;</a></p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚖️</div>
+        <h3>Legal &amp; Advocacy Navigation</h3>
+        <p>Case managers coordinate access to legal advocacy, protective orders, and court support so survivors can navigate complex systems with professional guidance at their side.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🧠</div>
+        <h3>Mental Health &amp; Counseling</h3>
+        <p>Connections to trauma-informed mental health counseling, CBT/DBT-based support, and peer support groups embedded within the housing community.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏨</div>
+        <h3>Emergency Hotel Placement</h3>
+        <p>When crisis escalates, the program coordinates safe temporary hotel stays — providing a secure alternative at roughly $50/night vs. $125–$175 per night in emergency shelters.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📚</div>
+        <h3>Financial Literacy &amp; Life Skills</h3>
+        <p>Structured education in budgeting, credit building, employment readiness, and long-term housing stabilization to break the cycle of economic dependency.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="container">
+    <span class="section-tag">Evidence-Based Impact</span>
+    <h2>What the Research Shows</h2>
+    <p class="section-intro">Our model is grounded in proven outcomes from comparable programs across the country.</p>
+    <div class="impact-grid">
+      <div class="impact-card">
+        <span class="big-num">21–25%</span>
+        <p>Increase in housing stability at 6- and 12-month follow-up (DV Housing First programs)</p>
+      </div>
+      <div class="impact-card">
+        <span class="big-num">52%</span>
+        <p>Fewer homelessness-related arrests in supportive housing with case management (Denver)</p>
+      </div>
+      <div class="impact-card">
+        <span class="big-num">11%</span>
+        <p>Reduction in violent crime via case management + community services in public housing (NYC)</p>
+      </div>
+      <div class="impact-card">
+        <span class="big-num">35%</span>
+        <p>Decrease in shootings achieved through NYC's NeighborhoodStat program (FY2014–2018)</p>
+      </div>
+      <div class="impact-card">
+        <span class="big-num">75%</span>
+        <p>Reduction in client restraints achieved by program director Erica Koshick at Lad Lake</p>
+      </div>
+      <div class="impact-card">
+        <span class="big-num">$103K+</span>
+        <p>Lifetime income loss per DV survivor — our program directly targets this economic gap</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3-YEAR PROGRAM TABLE -->
+<section id="program">
+  <div class="container">
+    <span class="section-tag">3-Year Growth Plan</span>
+    <h2>Scaling Impact Year Over Year</h2>
+    <p class="section-intro">The program expands strategically across housing sites while deepening employment and support services.</p>
+    <table class="year-table">
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Year 1</th>
+          <th>Year 2</th>
+          <th>Year 3</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>DV Survivors Served</td>
+          <td>75</td>
+          <td>100</td>
+          <td>125</td>
+        </tr>
+        <tr>
+          <td>Employment Program Participants</td>
+          <td>30</td>
+          <td>50</td>
+          <td>75</td>
+        </tr>
+        <tr>
+          <td>Housing Sites Served</td>
+          <td>2</td>
+          <td>3</td>
+          <td>4</td>
+        </tr>
+        <tr>
+          <td>Expected Reduction in Police Calls</td>
+          <td>15–20%</td>
+          <td>25–30%</td>
+          <td>35–40%</td>
+        </tr>
+        <tr>
+          <td>Hotel Crisis Nights Provided</td>
+          <td>200</td>
+          <td>300</td>
+          <td>400</td>
+        </tr>
+        <tr>
+          <td>Annual Budget</td>
+          <td>$69,000</td>
+          <td>$82,000</td>
+          <td>$96,000</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership">
+  <div class="container">
+    <span class="section-tag">Leadership</span>
+    <h2>Meet the Founder</h2>
+    <p class="section-intro" style="margin-bottom:2rem;">20+ years of clinical, crisis, and entrepreneurial expertise converging on a single mission.</p>
+    <div class="leader-card">
+      <div class="leader-avatar">👩</div>
+      <div class="leader-info">
+        <h3>Erica Koshick, MSW Candidate</h3>
+        <div class="title">Founder &amp; Program Director — Enhanced Development, LLC</div>
+        <p>Erica brings more than two decades of direct clinical experience serving vulnerable populations — spanning lead mental health professional, behavior specialist, lead psychiatric technician, and 24/7 on-call crisis responder. She reduced client restraints by <strong>75%</strong> through evidence-based trauma interventions and has managed complex multi-system care coordination throughout her career.</p>
+        <p>As founder of Enhanced Development LLC since 2022, she manages all business operations including financial management, data analysis, staff training, and quality assurance. Her unique blend of clinical skill and entrepreneurial capacity positions her as the ideal leader for this initiative.</p>
+        <div class="creds-grid">
+          <span class="cred-badge">Data Science Certified</span>
+          <span class="cred-badge">Medical Coding Certified</span>
+          <span class="cred-badge">Crisis Intervention Certified</span>
+          <span class="cred-badge">HIPAA Compliance</span>
+          <span class="cred-badge">OSHA 30-hour Certified</span>
+          <span class="cred-badge">Medicaid/Medicare Expert</span>
+          <span class="cred-badge">EHR: EpicCare &amp; Kronos</span>
+          <span class="cred-badge">CBT / DBT Trained</span>
+          <span class="cred-badge">Healthcare Navigation</span>
+          <span class="cred-badge">QuickBooks</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNDING -->
+<section id="funding">
+  <div class="container">
+    <span class="section-tag">Funding Request</span>
+    <h2>Budget &amp; Sustainability Plan</h2>
+    <p class="section-intro">Requesting $200,000 in VAWA funding over 36 months — a fraction of the community costs currently borne by emergency services responding to ongoing domestic violence.</p>
+    <div class="budget-grid">
+      <div class="budget-card">
+        <div class="label">Personnel</div>
+        <div class="amount">$141K</div>
+        <div class="desc">Case Manager salary + benefits over 3 years ($45K → $47K → $49K)</div>
+      </div>
+      <div class="budget-card">
+        <div class="label">Employment Program</div>
+        <div class="amount">$55K</div>
+        <div class="desc">Starter kits, inventory, and training ($12K → $18K → $25K)</div>
+      </div>
+      <div class="budget-card">
+        <div class="label">Emergency Housing</div>
+        <div class="amount">$36K</div>
+        <div class="desc">Crisis hotel nights at $50/night avg ($8K → $12K → $16K)</div>
+      </div>
+      <div class="budget-card">
+        <div class="label">Operating Expenses</div>
+        <div class="amount">$15K</div>
+        <div class="desc">Supplies, materials, and travel ($4K → $5K → $6K)</div>
+      </div>
+    </div>
+    <div class="total-banner">
+      <span class="total-num">$200,000</span>
+      <p>VAWA Grant Request · 36 months · Remaining $47,000 covered by Enhanced Development revenue, matching contributions &amp; in-kind donations</p>
+    </div>
+    <div style="margin-top:2.5rem; background:var(--white); border-radius:14px; border:1px solid var(--border); padding:2rem;">
+      <h3 style="margin-bottom:1rem; font-size:1.1rem;">Community Cost Savings Generated</h3>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem;">
+        <div>
+          <div style="font-weight:600; color:var(--purple);">$75K–$120K / year</div>
+          <div style="font-size:.85rem; color:var(--muted);">Projected police resource savings (25–40% reduction in DV calls)</div>
+        </div>
+        <div>
+          <div style="font-weight:600; color:var(--purple);">$125–$175 → $50</div>
+          <div style="font-size:.85rem; color:var(--muted);">Per night cost reduction: shelter vs. program hotel stays</div>
+        </div>
+        <div>
+          <div style="font-weight:600; color:var(--purple);">$3.6 Trillion</div>
+          <div style="font-size:.85rem; color:var(--muted);">Lifetime IPV medical &amp; productivity costs prevented through early intervention</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <span class="section-tag" style="background:rgba(255,255,255,.15); color:var(--white);">Contact</span>
+    <h2>Partner With Us</h2>
+    <p class="section-intro">For questions, partnership inquiries, or additional information about the grant proposal.</p>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="icon">👤</div>
+            <div class="text"><strong>Name</strong>Erica Koshick, MSW Candidate</div>
+          </div>
+          <div class="contact-item">
+            <div class="icon">🏢</div>
+            <div class="text"><strong>Organization</strong>Enhanced Development, LLC</div>
+          </div>
+          <div class="contact-item">
+            <div class="icon">📍</div>
+            <div class="text"><strong>Address</strong>W246 N6505 Pewaukee Road #205, Sussex, WI 53089</div>
+          </div>
+          <div class="contact-item">
+            <div class="icon">📞</div>
+            <div class="text"><strong>Phone</strong>414.870.4456</div>
+          </div>
+          <div class="contact-item">
+            <div class="icon">✉️</div>
+            <div class="text"><strong>Email</strong>koshickcareers@gmail.com</div>
+          </div>
+          <div class="contact-item">
+            <div class="icon">🌐</div>
+            <div class="text"><strong>Website</strong><a href="https://www.thosehoesclothes.com" style="color: var(--white); text-decoration: none;">www.thosehoesclothes.com</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Send a Message</h3>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Full name"/>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com"/>
+        </div>
+        <div class="form-group">
+          <label>Organization (optional)</label>
+          <input type="text" placeholder="Organization or agency name"/>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="How can we help, or what would you like to discuss?"></textarea>
+        </div>
+        <button class="btn-submit" type="button">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 <strong>Enhanced Development, LLC</strong> · Sussex, WI · All rights reserved</p>
+  <p style="margin-top:.4rem;">Submitted February 2026 · VAWA Grant Proposal</p>
+</footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"5e7621542fb74c7c89a2da0b5fba0fcb","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9fe82fc7d93b6a61',t:'MTc3OTI0NzAyOA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
